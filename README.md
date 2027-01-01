@@ -148,3 +148,7 @@ python -m pytest -q
 ```
 
 Set `AUDITOR_TEST_IMAGE` to a local image with pytest to include the containment checks.
+
+## License
+
+[MIT](LICENSE)
