@@ -1,0 +1,21 @@
+# For building and testing the auditor on a laptop with an integrated GPU.
+# Small models miss defects and reject correct code, so this profile never approves.
+
+[app]
+app_id = ""
+private_key = "~/.auditor/app.pem"
+
+[model]
+gguf = "~/models/Qwen3.5-9B-UD-Q3_K_XL.gguf"
+context = 16384
+max_tokens = 2048
+thinking = false
+args = ["--threads", "4", "--gpu-layers", "99"]
+min_free_mib = 7000
+
+[policy]
+approve = "never"
+
+[repos."OWNER/REPOSITORY"]
+image = "my-project-tests"
+memory_mb = 2048

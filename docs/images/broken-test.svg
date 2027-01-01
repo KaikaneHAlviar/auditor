@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 395" width="960" height="395" role="img" aria-label="Terminal output of a real review: Changes requested">
+<rect x="0.5" y="0.5" width="959" height="394" rx="12" fill="#10161d" stroke="#35414d"/>
+<text x="24" y="30" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" >auditor - broken-test</text>
+<line x1="0" y1="46" x2="960" y2="46" stroke="#35414d"/>
+<text x="24" y="74" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">&gt; auditor local demo-shop main broken-test --repo demo/shop --title &quot;Add discounts&quot; --description &quot;Orders</text>
+<text x="24" y="95" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">can have a discount in cents. Shipping is free when the amount after the discount is at least 50.00.&quot;</text>
+<text x="24" y="116" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:43] 2 files, 10 changed lines. Running tests on both commits</text>
+<text x="24" y="137" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:47] tests: regressed, 2 passed, 1 new failures, 0 failures that the base commit also has (4 s)</text>
+<text x="24" y="158" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="179" fill="#ff8a80" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Changes requested</text>
+<text x="24" y="200" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - Tests: 2 passed, 1 new failures, 0 failures that the base commit also has.</text>
+<text x="24" y="221" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - The model may not approve: calibration caught 75% of defects and blocked 8% of correct changes.</text>
+<text x="24" y="242" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="263" fill="#f0b65a" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">New test failures</text>
+<text x="24" y="284" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - test_shop.py::test_order_at_the_limit_ships_free</text>
+<text x="24" y="305" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">The model review was skipped: the tests must pass first.</text>
+<text x="24" y="326" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Automated review by a local model. It cannot merge.</text>
+<text x="24" y="347" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="368" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">exit 10</text>
+</svg>

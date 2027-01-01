@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1018 424" width="1018" height="424" role="img" aria-label="Claude opens a pull request. The auditor tests both commits in a sandbox, a local model reviews the change, GitHub checks finish, and fixed rules request changes, approve, or leave it to the owner, who merges.">
+<rect x="0.5" y="0.5" width="1017" height="423" rx="12" fill="#10161d" stroke="#35414d"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#9aa7b4"/></marker></defs>
+<text x="24" y="36" fill="#9aa7b4" font-size="12" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" letter-spacing="1.2">ONE REVIEW</text>
+<rect x="24" y="56" width="170" height="84" rx="8" fill="#1a232d" stroke="#4d5b68" stroke-width="1.5"/>
+<text x="109.0" y="84" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Claude</text>
+<text x="109.0" y="106" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">opens a pull request</text>
+<text x="109.0" y="124" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">and runs the auditor</text>
+<rect x="224" y="56" width="170" height="84" rx="8" fill="#1a232d" stroke="#4d5b68" stroke-width="1.5"/>
+<text x="309.0" y="84" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Sandbox</text>
+<text x="309.0" y="106" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">tests both commits,</text>
+<text x="309.0" y="124" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">no network or files</text>
+<rect x="424" y="56" width="170" height="84" rx="8" fill="#1a232d" stroke="#4d5b68" stroke-width="1.5"/>
+<text x="509.0" y="84" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Local model</text>
+<text x="509.0" y="106" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">looks for defects, then</text>
+<text x="509.0" y="124" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">checks each one again</text>
+<rect x="624" y="56" width="170" height="84" rx="8" fill="#1a232d" stroke="#4d5b68" stroke-width="1.5"/>
+<text x="709.0" y="84" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">GitHub checks</text>
+<text x="709.0" y="106" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">waits for the</text>
+<text x="709.0" y="124" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">results of CI</text>
+<rect x="824" y="56" width="170" height="84" rx="8" fill="#1a232d" stroke="#4d5b68" stroke-width="1.5"/>
+<text x="909.0" y="84" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Fixed rules</text>
+<text x="909.0" y="106" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">decide from the</text>
+<text x="909.0" y="124" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">evidence</text>
+<polyline points="194,98 222,98" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="394,98 422,98" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="594,98 622,98" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="794,98 822,98" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="909,140 909,218" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="909,178 709,178 709,218" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="709,178 309,178 309,218" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="224" y="220" width="170" height="84" rx="8" fill="#1a232d" stroke="#ff8a80" stroke-width="1.5"/>
+<text x="309.0" y="248" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Changes requested</text>
+<text x="309.0" y="270" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">a test, a check or a</text>
+<text x="309.0" y="288" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">confirmed defect</text>
+<rect x="624" y="220" width="170" height="84" rx="8" fill="#1a232d" stroke="#5fd08a" stroke-width="1.5"/>
+<text x="709.0" y="248" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Approved</text>
+<text x="709.0" y="270" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">everything was read</text>
+<text x="709.0" y="288" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">and nothing failed</text>
+<rect x="824" y="220" width="170" height="84" rx="8" fill="#1a232d" stroke="#f0b65a" stroke-width="1.5"/>
+<text x="909.0" y="248" fill="#e6edf3" font-size="16" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">Needs the owner</text>
+<text x="909.0" y="270" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">any gap in the</text>
+<text x="909.0" y="288" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">evidence</text>
+<polyline points="224,262 109,262 109,142" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="120" y="196" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" >fix and push,</text>
+<text x="120" y="213" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" >up to 3 rounds</text>
+<rect x="624" y="356" width="370" height="44" rx="8" fill="#1a232d" stroke="#86b7ff" stroke-width="1.5"/>
+<text x="809" y="384" fill="#e6edf3" font-size="15" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle" font-weight="600">You squash merge. The auditor cannot.</text>
+<polyline points="709,304 709,354" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+<polyline points="909,304 909,354" fill="none" stroke="#9aa7b4" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>

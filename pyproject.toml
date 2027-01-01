@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auditor"
+version = "0.1.0"
+description = "Local pull request auditor for unattended Claude Code work"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+auditor = "auditor.__main__:main"
+
+[tool.setuptools]
+packages = ["auditor"]
+
+[tool.setuptools.package-data]
+auditor = ["cases.toml"]

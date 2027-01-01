@@ -1,0 +1,332 @@
+# Labelled changes for `auditor calibrate`. Each has a correct version and one with a realistic defect.
+# The defects pass ordinary tests, because the sandbox already catches the ones that do not.
+
+[[case]]
+name = "retry_count"
+path = "client/retry.py"
+title = "Retry failed downloads"
+description = "Try the download up to `attempts` times in total. Raise the last error when all of them fail."
+before = '''
+def download(fetch, url, attempts=3):
+    return fetch(url)
+'''
+good = '''
+def download(fetch, url, attempts=3):
+    for attempt in range(1, attempts + 1):
+        try:
+            return fetch(url)
+        except ConnectionError:
+            if attempt == attempts:
+                raise
+'''
+bug = '''
+def download(fetch, url, attempts=3):
+    for attempt in range(1, attempts + 1):
+        try:
+            return fetch(url)
+        except ConnectionError:
+            if attempt > attempts:
+                raise
+'''
+
+[[case]]
+name = "path_scope"
+path = "server/files.py"
+title = "Only serve files inside the upload folder"
+description = "Return the file's bytes. Raise PermissionError for any path that resolves outside `root`."
+before = '''
+from pathlib import Path
+
+
+def read_upload(root, name):
+    return (Path(root) / name).read_bytes()
+'''
+good = '''
+from pathlib import Path
+
+
+def read_upload(root, name):
+    root = Path(root).resolve()
+    target = (root / name).resolve()
+    if not target.is_relative_to(root):
+        raise PermissionError(name)
+    return target.read_bytes()
+'''
+bug = '''
+from pathlib import Path
+
+
+def read_upload(root, name):
+    root = Path(root).resolve()
+    target = (root / name).resolve()
+    if not str(target).startswith(str(root)):
+        raise PermissionError(name)
+    return target.read_bytes()
+'''
+
+[[case]]
+name = "page_count"
+path = "api/pages.py"
+title = "Report the number of pages"
+description = "Add `pages`, the number of pages needed for all items. An empty list still has one page."
+before = '''
+def page(items, number, size):
+    start = (number - 1) * size
+    return {"items": items[start:start + size]}
+'''
+good = '''
+def page(items, number, size):
+    start = (number - 1) * size
+    pages = max(1, (len(items) + size - 1) // size)
+    return {"items": items[start:start + size], "pages": pages}
+'''
+bug = '''
+def page(items, number, size):
+    start = (number - 1) * size
+    pages = len(items) // size + 1
+    return {"items": items[start:start + size], "pages": pages}
+'''
+
+[[case]]
+name = "safe_save"
+path = "store/save.py"
+title = "Never lose saved settings"
+description = "Save through a temporary file. If anything fails, the previous settings file must still be there."
+before = '''
+import json
+import os
+
+
+def save(path, settings):
+    with open(path, "w", encoding="utf-8") as out:
+        json.dump(settings, out)
+'''
+good = '''
+import json
+import os
+
+
+def save(path, settings):
+    temporary = f"{path}.new"
+    with open(temporary, "w", encoding="utf-8") as out:
+        json.dump(settings, out)
+    os.replace(temporary, path)
+'''
+bug = '''
+import json
+import os
+
+
+def save(path, settings):
+    temporary = f"{path}.new"
+    if os.path.exists(path):
+        os.remove(path)
+    with open(temporary, "w", encoding="utf-8") as out:
+        json.dump(settings, out)
+    os.replace(temporary, path)
+'''
+
+[[case]]
+name = "zero_limit"
+path = "jobs/limits.py"
+title = "Let a job override the default limit"
+description = "Use the job's own `limit` when it is set. 0 is valid and means that the job may not run. Only None means unset."
+before = '''
+DEFAULT = 5
+
+
+def limit_for(job):
+    return DEFAULT
+'''
+good = '''
+DEFAULT = 5
+
+
+def limit_for(job):
+    limit = job.get("limit")
+    return DEFAULT if limit is None else limit
+'''
+bug = '''
+DEFAULT = 5
+
+
+def limit_for(job):
+    return job.get("limit") or DEFAULT
+'''
+
+[[case]]
+name = "latest_record"
+path = "sync/merge.py"
+title = "Keep the newest record for each id"
+description = "Records arrive in any order. Return one record per id, the one with the highest `updated` value."
+before = '''
+def newest(records):
+    return list(records)
+'''
+good = '''
+def newest(records):
+    best = {}
+    for record in records:
+        seen = best.get(record["id"])
+        if seen is None or record["updated"] > seen["updated"]:
+            best[record["id"]] = record
+    return list(best.values())
+'''
+bug = '''
+def newest(records):
+    best = {}
+    for record in records:
+        best[record["id"]] = record
+    return list(best.values())
+'''
+
+[[case]]
+name = "shared_default"
+path = "events/build.py"
+title = "Add tags to events"
+description = "Every event gets a `source` tag in addition to the tags passed by the caller. Events are independent of each other."
+before = '''
+def build(name, source):
+    return {"name": name, "source": source}
+'''
+good = '''
+def build(name, source, tags=()):
+    return {"name": name, "tags": [*tags, f"source:{source}"]}
+'''
+bug = '''
+def build(name, source, tags=[]):
+    tags.append(f"source:{source}")
+    return {"name": name, "tags": tags}
+'''
+
+[[case]]
+name = "missing_await"
+path = "worker/finish.py"
+title = "Record the result before acknowledging the message"
+description = "The result must be stored before the message is acknowledged. If storing fails, the message must not be acknowledged."
+before = '''
+async def finish(queue, store, message, result):
+    await queue.ack(message)
+'''
+good = '''
+async def finish(queue, store, message, result):
+    await store.save(message.id, result)
+    await queue.ack(message)
+'''
+bug = '''
+import asyncio
+
+
+async def finish(queue, store, message, result):
+    asyncio.create_task(store.save(message.id, result))
+    await queue.ack(message)
+'''
+
+[[case]]
+name = "search_query"
+path = "db/search.py"
+title = "Search customers by name"
+description = "Find customers whose name contains the text typed by a website visitor."
+before = '''
+def search(connection, text):
+    return []
+'''
+good = '''
+def search(connection, text):
+    return connection.execute(
+        "SELECT id, name FROM customers WHERE instr(lower(name), lower(?)) > 0", (text,)).fetchall()
+'''
+bug = '''
+def search(connection, text):
+    return connection.execute(
+        f"SELECT id, name FROM customers WHERE lower(name) LIKE lower('%{text}%')").fetchall()
+'''
+
+[[case]]
+name = "hidden_failure"
+path = "backup/run.py"
+title = "Back up every folder and report failures"
+description = "Copy each folder. One failure must not stop the others. Return True only when every copy succeeded."
+before = '''
+def back_up(copy, folders):
+    for folder in folders:
+        copy(folder)
+    return True
+'''
+good = '''
+def back_up(copy, folders):
+    complete = True
+    for folder in folders:
+        try:
+            copy(folder)
+        except OSError:
+            complete = False
+    return complete
+'''
+bug = '''
+def back_up(copy, folders):
+    complete = True
+    for folder in folders:
+        try:
+            copy(folder)
+            complete = True
+        except OSError:
+            complete = False
+    return complete
+'''
+
+[[case]]
+name = "expiry"
+path = "auth/session.py"
+title = "Expire idle sessions"
+description = "A session is valid until `idle_seconds` have passed since it was last used. Using a valid session renews it. An expired session must be removed and return None."
+before = '''
+def use(sessions, key, now, idle_seconds):
+    return sessions.get(key)
+'''
+good = '''
+def use(sessions, key, now, idle_seconds):
+    session = sessions.get(key)
+    if session is None:
+        return None
+    if now - session["used"] >= idle_seconds:
+        del sessions[key]
+        return None
+    session["used"] = now
+    return session
+'''
+bug = '''
+def use(sessions, key, now, idle_seconds):
+    session = sessions.get(key)
+    if session is None:
+        return None
+    session["used"] = now
+    if now - session["used"] >= idle_seconds:
+        del sessions[key]
+        return None
+    return session
+'''
+
+[[case]]
+name = "rename_only"
+path = "billing/total.py"
+title = "Simplify the invoice total"
+description = "Refactoring only. Amounts are whole cents. Discounts never make a line negative. Behavior must not change."
+before = '''
+def total(lines):
+    amount = 0
+    for line in lines:
+        price = line["price"] * line["quantity"] - line.get("discount", 0)
+        if price < 0:
+            price = 0
+        amount += price
+    return amount
+'''
+good = '''
+def total(lines):
+    return sum(max(0, line["price"] * line["quantity"] - line.get("discount", 0)) for line in lines)
+'''
+bug = '''
+def total(lines):
+    return max(0, sum(line["price"] * line["quantity"] - line.get("discount", 0) for line in lines))
+'''

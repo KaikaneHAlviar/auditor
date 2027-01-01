@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 332" width="960" height="332" role="img" aria-label="Terminal output of a real review: Needs the owner">
+<rect x="0.5" y="0.5" width="959" height="331" rx="12" fill="#10161d" stroke="#35414d"/>
+<text x="24" y="30" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" >auditor - correct</text>
+<line x1="0" y1="46" x2="960" y2="46" stroke="#35414d"/>
+<text x="24" y="74" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">&gt; auditor local demo-shop main correct --repo demo/shop --title &quot;Add discounts&quot; --description &quot;Orders can</text>
+<text x="24" y="95" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">have a discount in cents. Shipping is free when the amount after the discount is at least 50.00.&quot;</text>
+<text x="24" y="116" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:47] 2 files, 8 changed lines. Running tests on both commits</text>
+<text x="24" y="137" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:48] tests: ok, 3 passed, 0 new failures, 0 failures that the base commit also has (1 s)</text>
+<text x="24" y="158" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:59] model loaded in 11 s</text>
+<text x="24" y="179" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:47:46] model: 0 blocking, 0 advisory, 0 discarded (57 s)</text>
+<text x="24" y="200" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="221" fill="#f0b65a" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Needs the owner</text>
+<text x="24" y="242" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - The model may not approve: calibration caught 75% of defects and blocked 8% of correct changes.</text>
+<text x="24" y="263" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Automated review by a local model. It cannot merge.</text>
+<text x="24" y="284" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="305" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">exit 20</text>
+</svg>

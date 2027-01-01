@@ -1,0 +1,1 @@
+auditor local demo-shop main hidden-defect --repo demo/shop --title "Add discounts" --description "Orders can have a discount in cents. Shipping is free when the amount after the discount is at least 50.00."

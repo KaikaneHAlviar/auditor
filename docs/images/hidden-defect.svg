@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 584" width="960" height="584" role="img" aria-label="Terminal output of a real review: Changes requested">
+<rect x="0.5" y="0.5" width="959" height="583" rx="12" fill="#10161d" stroke="#35414d"/>
+<text x="24" y="30" fill="#9aa7b4" font-size="13" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif" >auditor - hidden-defect</text>
+<line x1="0" y1="46" x2="960" y2="46" stroke="#35414d"/>
+<text x="24" y="74" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">&gt; auditor local demo-shop main hidden-defect --repo demo/shop --title &quot;Add discounts&quot; --description &quot;Orders</text>
+<text x="24" y="95" fill="#86b7ff" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">can have a discount in cents. Shipping is free when the amount after the discount is at least 50.00.&quot;</text>
+<text x="24" y="116" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:45:41] 2 files, 8 changed lines. Running tests on both commits</text>
+<text x="24" y="137" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:45:45] tests: ok, 3 passed, 0 new failures, 0 failures that the base commit also has (4 s)</text>
+<text x="24" y="158" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:45:57] model loaded in 12 s</text>
+<text x="24" y="179" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">[22:46:42] model: 1 blocking, 0 advisory, 0 discarded (57 s)</text>
+<text x="24" y="200" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="221" fill="#ff8a80" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Changes requested</text>
+<text x="24" y="242" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - The model found 1 blocking defect(s) and confirmed them on a second look.</text>
+<text x="24" y="263" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">  - The model may not approve: calibration caught 75% of defects and blocked 8% of correct changes.</text>
+<text x="24" y="284" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">The model left 1 comment(s). It is advisory and can be wrong. If a finding is mistaken, reply with the</text>
+<text x="24" y="305" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">reason instead of changing correct code.</text>
+<text x="24" y="326" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Automated review by a local model. It cannot merge.</text>
+<text x="24" y="347" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="368" fill="#f0b65a" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">shop.py line 9</text>
+<text x="24" y="389" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="410" fill="#f0b65a" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Blocking: Free shipping is granted based on pre-discount subtotal instead of post-discount amount</text>
+<text x="24" y="431" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">An order has a subtotal of 5500 cents and a discount of 1000 cents. The amount after discount is 4500 cents,</text>
+<text x="24" y="452" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">which is below the 5000 cents threshold for free shipping. The code checks if 5500 &gt;= 5000, making shipping</text>
+<text x="24" y="473" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">free. It should check if 4500 &gt;= 5000, making shipping charged.</text>
+<text x="24" y="494" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="515" fill="#f0b65a" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">Suggested fix: Change the condition to check if (subtotal - discount) &gt;= FREE_SHIPPING_FROM.</text>
+<text x="24" y="536" fill="#e6edf3" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve"></text>
+<text x="24" y="557" fill="#9aa7b4" font-size="14" font-family="ui-monospace, SFMono-Regular, Consolas, Menlo, monospace" xml:space="preserve">exit 10</text>
+</svg>

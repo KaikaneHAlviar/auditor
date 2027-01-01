@@ -1,0 +1,4 @@
+[22:45:41] 2 files, 8 changed lines. Running tests on both commits
+[22:45:45] tests: ok, 3 passed, 0 new failures, 0 failures that the base commit also has (4 s)
+[22:45:57] model loaded in 12 s
+[22:46:42] model: 1 blocking, 0 advisory, 0 discarded (57 s)

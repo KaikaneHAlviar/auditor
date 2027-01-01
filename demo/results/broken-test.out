@@ -1,0 +1,26 @@
+<!-- auditor -->
+## Changes requested
+
+- Tests: 2 passed, 1 new failures, 0 failures that the base commit also has.
+- The model may not approve: calibration caught 75% of defects and blocked 8% of correct changes.
+
+**New test failures**
+
+- `test_shop.py::test_order_at_the_limit_ships_free`
+
+The model review was skipped: the tests must pass first.
+
+<details><summary>Evidence</summary>
+
+| | |
+| --- | --- |
+| Commit | `dd09fdd03499da4793cacdee8a7b93d1567a1d50` against `481bdf7920b3` |
+| Round | 1 of 3 |
+| Tests | regressed: 2 passed, 1 new failures, 0 failures that the base commit also has |
+| Image | `sha256:230c8e50fd4a` |
+| GitHub checks | not read |
+| Model | Qwen3.5-9B-UD-Q3_K_XL.gguf, calibration caught 75% of defects and blocked 8% of correct changes |
+
+</details>
+
+Automated review by a local model. It cannot merge.
